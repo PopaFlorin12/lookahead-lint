@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lookahead-lint"
+version = "0.1.0"
+description = "Find time-series features that use the future, by cutting the future off and comparing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "pandas>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "scikit-learn>=1.5", "matplotlib>=3.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lookahead"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
